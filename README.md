@@ -57,6 +57,18 @@ node src/cli.mjs proxy "socks5://user:pass@203.0.113.10:1080"
 
 The sample credentials above are documentation-only. Do not put real secrets in shell history, issue trackers, screenshots or logs.
 
+### Why does the IP still look the same?
+
+The `proxy` command sends the entire string to ProxySmart for syntax validation. Use dummy credentials only. It does not route future requests through that proxy. The `ip` command without an address reports the public IP seen for the **CLI request**, not a separate browser session.
+
+For example, to compare a site you manage over Viettel, FPT and VNPT:
+
+1. Open the same test URL in the same browser with each connection. Keep the browser version and cache settings unchanged.
+2. Check the public IP **in that browser** before each test. A browser-only proxy can leave the terminal's IP unchanged.
+3. Record the network label, time, page result and any missing asset. Repeat a failed test on the original connection before attributing it to the network. Do not publish IPs or credentials.
+
+If you need to budget for one test connection per network, compare the same duration in [ProxySmart's residential plans by Vietnamese ISP](https://proxysmart.net/proxy-dan-cu). This is our commercial catalogue; the CLI works without a subscription.
+
 ### Check blacklist signals
 
 ```bash
